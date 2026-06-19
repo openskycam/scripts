@@ -1,0 +1,7 @@
+paths:
+  cam_in:
+    source: publisher
+  cam:
+    source: rtsp://localhost:8554/cam_in
+    runOnInit: bash -c 'rpicam-vid -t 0 --nopreview --inline --codec h264 --width 1280 --height 1024 --framerate 15 -o - | ffmpeg -i pipe:0 -c copy -f rtsp rtsp://localhost:8554/cam_in
+    runOnInitRestart: yes
